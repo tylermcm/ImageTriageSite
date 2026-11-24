@@ -3,161 +3,275 @@
   <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <title>Image Triage | Fast Local Image Review</title>
-    <meta
-      name="description"
-      content="Image Triage is a local-first desktop app for reviewing, comparing, ranking, and culling large image folders fast."
-    >
+    <title>Image Triage: cull, edit and export your photos in one app</title>
+    <meta name="description" content="Image Triage is a free desktop app for photographers: it groups bursts, flags blinks, soft and blown-out frames and near-duplicates, then lets you edit RAW files and export the keepers. Windows, Mac and Linux. Your photos never leave your computer.">
+    <meta name="theme-color" content="#121418">
+    <link rel="canonical" href="https://image-triage.com/">
     <meta property="og:title" content="Image Triage">
-    <meta
-      property="og:description"
-      content="Cull, compare, and keep the best shots without sending your image library to the cloud."
-    >
+    <meta property="og:description" content="Cull, edit and export a whole shoot in one free app. Windows, Mac and Linux, and your photos stay on your computer.">
     <meta property="og:type" content="website">
-    <meta property="og:image" content="assets/image-triage-workspace.png">
-    <link rel="icon" href="assets/image-triage-icon.png">
+    <meta property="og:url" content="https://image-triage.com/">
+    <meta property="og:image" content="https://image-triage.com/assets/og-image.jpg">
+    <meta name="twitter:card" content="summary_large_image">
+    <link rel="icon" type="image/png" href="assets/favicon-64.png">
+    <link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="styles.css">
   </head>
   <body>
-    <header class="site-header" aria-label="Primary navigation">
-      <a class="brand" href="#top" aria-label="Image Triage home">
-        <img src="assets/image-triage-icon.png" alt="" width="32" height="32">
-        <span>Image Triage</span>
-      </a>
-      <nav>
-        <a href="#workflow">Workflow</a>
-        <a href="#ai">Local AI</a>
-        <a href="#downloads">Downloads</a>
-        <a href="https://github.com/tylermcm/ImageTriage" rel="noreferrer">GitHub</a>
-      </nav>
+    <a class="skip" href="#main">Skip to content</a>
+    <header class="site-header">
+      <div class="wrap header-row">
+        <a class="brand" href="#top" aria-label="Image Triage home">
+          <img src="assets/favicon-64.png" alt="" width="28" height="28">
+          <span>Image Triage</span>
+        </a>
+        <nav class="nav" aria-label="Sections">
+          <a href="#cull">Cull</a>
+          <a href="#review">Review</a>
+          <a href="#edit">Edit</a>
+          <a href="#export">Export</a>
+          <a href="#faq">FAQ</a>
+        </nav>
+        <a class="button small primary" href="#download">Download</a>
+      </div>
     </header>
 
-    <main id="top">
-      <section class="hero" aria-labelledby="hero-title">
-        <img class="hero-bg" src="assets/image-triage-workspace.png" alt="Image Triage desktop workspace">
-        <div class="hero-shade" aria-hidden="true"></div>
-        <div class="hero-copy">
-          <p class="eyebrow">Local-first desktop culling</p>
-          <h1 id="hero-title">Image Triage</h1>
-          <p class="hero-lede">
-            Review huge folders, compare near-duplicates, mark keepers, and use optional local AI without handing your library to a cloud service.
+    <main id="main">
+      <section class="hero" id="top">
+        <div class="wrap hero-copy">
+          <p class="eyebrow">Free for Windows, Mac and Linux</p>
+          <h1>From a full card to your best shots, in one app.</h1>
+          <p class="lede">
+            Image Triage sorts a shoot for you. It groups bursts, flags closed eyes, soft focus, blown highlights and near-duplicates, and puts the best frame of each moment first. Then you edit the RAW files and export the keepers. Everything runs on your own computer.
           </p>
-          <div class="hero-actions" aria-label="Download actions">
-            <a class="button primary platform-windows" href="https://github.com/tylermcm/ImageTriage/releases/latest">Download for Windows</a>
-            <a class="button secondary platform-linux" href="https://github.com/tylermcm/ImageTriage/releases/latest">Download AppImage</a>
-            <a class="button ghost" href="#workflow">See workflow</a>
+          <div class="actions">
+            <a class="button primary large" id="hero-download" href="#download">
+              <span class="button-label">Download Image Triage</span>
+            </a>
+            <a class="button ghost large" href="#download">Other platforms</a>
+          </div>
+          <p class="fine" id="hero-version">Free, with no account. Windows 10 and 11, macOS 14 or newer, and Linux.</p>
+        </div>
+        <figure class="shot hero-shot wrap">
+          <img src="assets/screens/grid-culled-1600.webp"
+               srcset="assets/screens/grid-culled-1600.webp 1600w, assets/screens/grid-culled-2000.webp 2000w"
+               sizes="(min-width: 1240px) 1180px, 94vw"
+               width="1600" height="900"
+               alt="The Image Triage library after a cull: a grid of travel and wildlife photos, with near-duplicate and flagged frames greyed out and labelled, and the selected photo's details in the inspector">
+        </figure>
+      </section>
+
+      <section class="pillars" aria-label="At a glance">
+        <div class="wrap pillar-row">
+          <div><strong>Culls in minutes</strong><span>Bursts become stacks, each with a first choice.</span></div>
+          <div><strong>RAW editor built in</strong><span>Light, colour, masks, AI Denoise and more.</span></div>
+          <div><strong>Batch export</strong><span>Presets, resizing, watermarks and renaming.</span></div>
+          <div><strong>Private by design</strong><span>No cloud and no account. Your files stay put.</span></div>
+        </div>
+      </section>
+
+      <section class="feature" id="cull">
+        <div class="wrap feature-row">
+          <div class="feature-copy">
+            <p class="eyebrow">Cull</p>
+            <h2>Let it find the frames you'd throw away.</h2>
+            <p>Point the AI Cull at a folder. It works through the whole shoot and shows you what it found, stack by stack.</p>
+            <ul class="ticks">
+              <li><strong>Bursts become stacks.</strong> Frames shot moments apart are grouped, and each stack gets a 1st choice.</li>
+              <li><strong>Problems are flagged.</strong> Closed eyes, soft focus, clipped and blown-out frames are marked, each with its reason.</li>
+              <li><strong>Repeats are caught.</strong> Near-duplicates are folded, even when they are far apart in the folder.</li>
+              <li><strong>You decide.</strong> Nothing is deleted or picked for you. Flagged frames are only dimmed, and one click keeps them.</li>
+            </ul>
+            <p class="note">The AI ranking uses your graphics card. Without one, each stack's sharpest, best exposed frames are kept instead.</p>
+          </div>
+          <figure class="shot">
+            <img loading="lazy" src="assets/screens/cull-review-1600.webp"
+                 srcset="assets/screens/cull-review-1600.webp 1600w, assets/screens/cull-review-2000.webp 2000w"
+                 sizes="(min-width: 1240px) 720px, 94vw" width="1600" height="1069"
+                 alt="The AI Cull's review page: 69 frames in 54 stacks, with soft, blown-out and near-duplicate frames flagged in each stack and a 1st choice marked">
+          </figure>
+        </div>
+      </section>
+
+      <section class="feature flip" id="review">
+        <div class="wrap feature-row">
+          <div class="feature-copy">
+            <p class="eyebrow">Review</p>
+            <h2>Fly through the rest with the keyboard.</h2>
+            <p>The grid stays smooth with tens of thousands of photos, and the viewer opens the full picture straight away.</p>
+            <ul class="ticks">
+              <li><strong>One key per decision.</strong> <kbd>W</kbd> winner, <kbd>K</kbd> keep, <kbd>R</kbd> reject, <kbd>1</kbd>–<kbd>5</kbd> stars.</li>
+              <li><strong>Burst by burst.</strong> <kbd>[</kbd> and <kbd>]</kbd> jump between bursts, and Compare puts frames side by side.</li>
+              <li><strong>Check focus fast.</strong> <kbd>Z</kbd> zooms to 100%, and focus assist shows what's sharp.</li>
+              <li><strong>Everything at hand.</strong> EXIF and a histogram in the inspector, plus a filmstrip, collections and a command palette.</li>
+            </ul>
+          </div>
+          <figure class="shot">
+            <img loading="lazy" src="assets/screens/viewer-1600.webp"
+                 srcset="assets/screens/viewer-1600.webp 1600w, assets/screens/viewer-2000.webp 2000w"
+                 sizes="(min-width: 1240px) 720px, 94vw" width="1600" height="900"
+                 alt="The viewer showing a sunset over a meadow, with Winner, Keep and Reject buttons, star ratings and a filmstrip of the shoot">
+          </figure>
+        </div>
+      </section>
+
+      <section class="feature" id="edit">
+        <div class="wrap feature-row">
+          <div class="feature-copy">
+            <p class="eyebrow">Edit</p>
+            <h2>A full RAW editor, right next to your keepers.</h2>
+            <p>Open a RAW file and develop it without leaving the app. Edits are saved beside the photo, and the original is never changed.</p>
+            <ul class="ticks">
+              <li><strong>The controls you know.</strong> Light, colour, curves, colour mixer, colour grading, effects and detail.</li>
+              <li><strong>Masks that find things.</strong> Subject, sky and people, plus brushes and gradients.</li>
+              <li><strong>AI where it helps.</strong> AI Denoise, Super Resolution, sky replacement and object removal.</li>
+              <li><strong>Crop with perspective.</strong> Straighten and Upright, plus red eye removal and presets you can sync across a shoot.</li>
+            </ul>
+            <p class="note">For layers and compositing, any photo opens in the bundled PhotoCraft editor.</p>
+          </div>
+          <figure class="shot">
+            <img loading="lazy" src="assets/screens/editor-1600.webp"
+                 srcset="assets/screens/editor-1600.webp 1600w, assets/screens/editor-2000.webp 2000w"
+                 sizes="(min-width: 1240px) 720px, 94vw" width="1600" height="900"
+                 alt="The RAW editor developing a photo of a motorcycle on autumn leaves, with exposure, highlights, shadows and vibrance adjusted in the Adjustments panel">
+          </figure>
+        </div>
+      </section>
+
+      <section class="feature flip" id="export">
+        <div class="wrap feature-row">
+          <div class="feature-copy">
+            <p class="eyebrow">Export</p>
+            <h2>Hand off the finished set in one go.</h2>
+            <p>Batch Export renders every photo with its edits and shows the result before you commit.</p>
+            <ul class="ticks">
+              <li><strong>Presets for every client.</strong> Size, format (JPEG, PNG, TIFF or WebP), quality, colour profile and metadata.</li>
+              <li><strong>Make it yours.</strong> Watermarks, output sharpening and soft proofing for print.</li>
+              <li><strong>Names that make sense.</strong> Rename rules, numbering, and a safe choice when a file already exists.</li>
+              <li><strong>Straight to a phone.</strong> PocketDrop sends photos by QR code, over Wi-Fi or without a network.</li>
+            </ul>
+          </div>
+          <figure class="shot">
+            <img loading="lazy" src="assets/screens/batch-1600.webp"
+                 srcset="assets/screens/batch-1600.webp 1600w, assets/screens/batch-2000.webp 2000w"
+                 sizes="(min-width: 1240px) 720px, 94vw" width="1600" height="1290"
+                 alt="Batch Export with its preset, image size, file, watermark and naming settings, a preview of the first photo, and the list of files it will write">
+          </figure>
+        </div>
+      </section>
+
+      <section class="more" aria-labelledby="more-title">
+        <div class="wrap">
+          <h2 id="more-title">And the things you'd expect from a photo library.</h2>
+          <div class="cards">
+            <article><h3>Every folder, every drive</h3><p>Browse drives and folders directly, with no import step. Move, rename and combine a trip's camera folders into one.</p></article>
+            <article><h3>Collections and search</h3><p>Gather photos across folders, filter by rating, decision, camera or lens, and save the searches you repeat.</p></article>
+            <article><h3>People</h3><p>Faces are found and grouped on your computer, so you can pull every photo of one person together.</p></article>
+            <article><h3>Safe Trash</h3><p>Deleted photos go to a trash you can undo from, until you empty it.</p></article>
+            <article><h3>RAW from most cameras</h3><p>Nikon, Canon, Sony, Fujifilm, Olympus, Panasonic and DNG, alongside JPEG, TIFF, PNG and WebP.</p></article>
+            <article><h3>Keeps itself current</h3><p>The app tells you when a new version is out. On Windows it downloads the update and installs it when you close the app.</p></article>
           </div>
         </div>
       </section>
 
-      <section class="quick-strip" aria-label="Product highlights">
-        <div>
-          <strong>Built for large folders</strong>
-          <span>Virtualized thumbnails and background caching keep review sessions moving.</span>
-        </div>
-        <div>
-          <strong>Decisions stay local</strong>
-          <span>Ratings, tags, keep/reject state, and AI assets are stored on your machine.</span>
-        </div>
-        <div>
-          <strong>Windows and Linux</strong>
-          <span>MSI for Windows, AppImage for Linux, both published through GitHub Releases.</span>
-        </div>
-      </section>
-
-      <section id="workflow" class="section split">
-        <div class="section-copy">
-          <p class="eyebrow">Review flow</p>
-          <h2>Move from folder chaos to a clean keeper set.</h2>
-          <p>
-            Image Triage is tuned for the repetitive part of image work: opening a folder, scanning quickly, comparing similar shots, and preserving the choices you make along the way.
-          </p>
-        </div>
-        <div class="workflow-steps" aria-label="Image Triage workflow steps">
-          <div><span>01</span><strong>Open</strong><p>Load a working folder and keep navigation visible.</p></div>
-          <div><span>02</span><strong>Review</strong><p>Scroll fast with cached thumbnails and async previews.</p></div>
-          <div><span>03</span><strong>Compare</strong><p>Check exposure brackets, duplicates, and close alternates.</p></div>
-          <div><span>04</span><strong>Cull</strong><p>Mark keepers, reject misses, rate, tag, move, or export.</p></div>
-        </div>
-      </section>
-
-      <section class="section product-band" aria-label="Application interface preview">
-        <div class="interface-frame">
-          <div class="window-bar">
-            <span></span><span></span><span></span>
+      <section class="privacy">
+        <div class="wrap privacy-row">
+          <div>
+            <p class="eyebrow">Private by design</p>
+            <h2>Your photos never leave your computer.</h2>
           </div>
-          <img src="assets/image-triage-toolbar.png" alt="Image Triage compact toolbar">
-          <div class="interface-grid" aria-hidden="true">
-            <div class="side-panel"></div>
-            <div class="thumb-grid">
-              <span></span><span></span><span></span><span></span>
-              <span></span><span></span><span></span><span></span>
-              <span></span><span></span><span></span><span></span>
-            </div>
+          <p>
+            There's no cloud library, no upload and no account. The optional AI models download once, when you choose them in the AI Center, and then run on your own machine. Your ratings, decisions and edits are stored beside your photos, so they go wherever the folders go.
+          </p>
+        </div>
+      </section>
+
+      <section class="download" id="download" aria-labelledby="download-title">
+        <div class="wrap">
+          <p class="eyebrow">Download</p>
+          <h2 id="download-title">Free. Pick your computer.</h2>
+          <p class="lede narrow" id="download-version">The latest version, straight from GitHub Releases.</p>
+          <div class="tiles">
+            <a class="tile" data-platform="windows" data-asset="win64\.msi$" href="https://github.com/tylermcm/ImageTriage/releases/latest">
+              <span class="os">Windows</span>
+              <strong>Installer (.msi)</strong>
+              <small>Windows 10 and 11, 64-bit.</small>
+              <span class="meta" aria-live="polite"></span>
+            </a>
+            <a class="tile" data-platform="mac-arm" data-asset="macos-arm64\.dmg$" href="https://github.com/tylermcm/ImageTriage/releases/latest">
+              <span class="os">Mac with Apple Silicon</span>
+              <strong>Disk image (.dmg)</strong>
+              <small>M1 and newer, on macOS 14 or newer.</small>
+              <span class="meta" aria-live="polite"></span>
+            </a>
+            <a class="tile" data-platform="mac-intel" data-asset="macos-x86_64\.dmg$" href="https://github.com/tylermcm/ImageTriage/releases/latest">
+              <span class="os">Mac with Intel</span>
+              <strong>Disk image (.dmg)</strong>
+              <small>2018 and newer Macs, on macOS 14 or newer.</small>
+              <span class="meta" aria-live="polite"></span>
+            </a>
+            <a class="tile" data-platform="linux" data-asset="x86_64\.AppImage$" href="https://github.com/tylermcm/ImageTriage/releases">
+              <span class="os">Linux</span>
+              <strong>AppImage</strong>
+              <small>x86_64, for current desktop distributions.</small>
+              <span class="meta" aria-live="polite"></span>
+            </a>
+          </div>
+          <div class="install-notes">
+            <p><strong>On a Mac,</strong> the first time you open the app, macOS may say it can't check it for malicious software. Open System Settings, then Privacy &amp; Security, and click Open Anyway.</p>
+            <p><strong>On an Intel Mac,</strong> the cull, RAW editing and export work in full. The AI ranking, AI masks and the closed-eyes check need Apple Silicon or Windows.</p>
+            <p><a href="https://github.com/tylermcm/ImageTriage/releases">All versions and release notes</a></p>
           </div>
         </div>
-        <div class="feature-list">
-          <article>
-            <h3>Fast culling controls</h3>
-            <p>Accept, reject, rate, tag, move, and delete from the keyboard without changing context.</p>
-          </article>
-          <article>
-            <h3>Persistent folder memory</h3>
-            <p>Warm-start folder scans and disk thumbnail caches help repeat sessions open faster.</p>
-          </article>
-          <article>
-            <h3>Designed for inspection</h3>
-            <p>Preview and compare modes keep EXIF details and file actions close to the image.</p>
-          </article>
-        </div>
       </section>
 
-      <section id="ai" class="section ai-section">
-        <div>
-          <p class="eyebrow">Optional local AI</p>
-          <h2>AI help when you want it, normal review when you do not.</h2>
-          <p>
-            The app can install local runtime packages and model assets for DINO prefiltering, CLIP scoring, and TOPIQ quality checks. They are optional downloads so the core installer stays lean.
-          </p>
-        </div>
-        <ul class="ai-list">
-          <li><strong>DINO prefilter</strong><span>Ranks and prepares candidates for AI-assisted review.</span></li>
-          <li><strong>CLIP ONNX bundle</strong><span>Runs local embeddings and category scoring.</span></li>
-          <li><strong>TOPIQ quality model</strong><span>Adds technical quality signals during ingest.</span></li>
-        </ul>
-      </section>
-
-      <section id="downloads" class="section downloads">
-        <div class="section-copy">
-          <p class="eyebrow">Installers</p>
-          <h2>Download the latest release from GitHub.</h2>
-          <p>
-            Use the Windows MSI for normal installs and updates. Use the Linux AppImage when you want a portable build that can be placed in your local applications folder.
-          </p>
-        </div>
-        <div class="download-options">
-          <a class="download-tile platform-windows" href="https://github.com/tylermcm/ImageTriage/releases/latest">
-            <span>Windows</span>
-            <strong>MSI installer</strong>
-            <small>Recommended for Windows 10 and 11.</small>
-          </a>
-          <a class="download-tile platform-linux" href="https://github.com/tylermcm/ImageTriage/releases/latest">
-            <span>Linux</span>
-            <strong>x86_64 AppImage</strong>
-            <small>Portable build for modern Linux desktops.</small>
-          </a>
-          <a class="download-tile" href="https://github.com/tylermcm/ImageTriage/releases">
-            <span>Archive</span>
-            <strong>All releases</strong>
-            <small>Previous versions, tags, and release notes.</small>
-          </a>
+      <section class="faq" id="faq" aria-labelledby="faq-title">
+        <div class="wrap narrow-wrap">
+          <h2 id="faq-title">Questions</h2>
+          <details>
+            <summary>Is it really free?</summary>
+            <p>Yes. Download it and use it, with no account, trial or watermark.</p>
+          </details>
+          <details>
+            <summary>Do my photos get uploaded anywhere?</summary>
+            <p>No. Image Triage works on the files where they are, on your drives. The AI models run on your computer too. The only downloads are the app itself, its updates, and the AI models you choose to install.</p>
+          </details>
+          <details>
+            <summary>Do I need a graphics card?</summary>
+            <p>No. Culling, editing and export all work without one. A graphics card makes the AI ranking practical. Without one, each stack keeps its sharpest, best exposed frames instead, and you can still turn on AI ranking on the processor if you don't mind waiting.</p>
+          </details>
+          <details>
+            <summary>Does it change my original files?</summary>
+            <p>Never. Decisions, ratings and RAW edits are saved alongside the photo, and exports are written as new files.</p>
+          </details>
+          <details>
+            <summary>Can I use it with Lightroom or Photoshop?</summary>
+            <p>Yes. Many people cull in Image Triage and edit elsewhere. You can open any photo in another app, move or copy your keepers, or export them for your editor.</p>
+          </details>
+          <details>
+            <summary>Which cameras are supported?</summary>
+            <p>RAW files from Nikon, Canon, Sony, Fujifilm, Olympus/OM System, Panasonic, Pentax, Leica, Samsung, Sigma, Hasselblad, Phase One and others, plus DNG, JPEG, TIFF, PNG and WebP.</p>
+          </details>
         </div>
       </section>
     </main>
 
     <footer class="site-footer">
-      <span>Image Triage</span>
-      <a href="https://github.com/tylermcm/ImageTriage" rel="noreferrer">github.com/tylermcm/ImageTriage</a>
+      <div class="wrap footer-row">
+        <div class="brand">
+          <img src="assets/favicon-64.png" alt="" width="22" height="22">
+          <span>Image Triage</span>
+        </div>
+        <nav aria-label="Footer">
+          <a href="#download">Download</a>
+          <a href="https://github.com/tylermcm/ImageTriage/releases">Release notes</a>
+          <a href="https://github.com/tylermcm/ImageTriage/issues">Report a problem</a>
+        </nav>
+      </div>
+      <p class="wrap credits">Screenshots use sample photos by Unsplash photographers (via Lorem Picsum) and a RAW sample from raw.pixls.us (CC0).</p>
     </footer>
 
     <script src="script.js"></script>
